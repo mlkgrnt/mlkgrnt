@@ -22,7 +22,7 @@
 <text x="30" y="157" font-size="13" fill="#f0f6fc" dominant-baseline="central">F#</text>
 <text x="830" y="157" font-size="13" fill="#8b949e" text-anchor="end" dominant-baseline="central">10%</text>
 <rect x="200" y="185" width="540" height="12" rx="6" fill="#21262d"/>
-<rect x="200" y="185" width="37.5" height="12" rx="6" fill="#3572A5"/>
+<rect x="200" y="185" width="37.6" height="12" rx="6" fill="#3572A5"/>
 <text x="30" y="191" font-size="13" fill="#f0f6fc" dominant-baseline="central">Python</text>
 <text x="830" y="191" font-size="13" fill="#8b949e" text-anchor="end" dominant-baseline="central">7%</text>
 <rect x="200" y="219" width="540" height="12" rx="6" fill="#21262d"/>
@@ -33,5 +33,5 @@
 <rect x="200" y="253" width="25.4" height="12" rx="6" fill="#b9c2c0"/>
 <text x="30" y="259" font-size="13" fill="#f0f6fc" dominant-baseline="central">Other</text>
 <text x="830" y="259" font-size="13" fill="#8b949e" text-anchor="end" dominant-baseline="central">5%</text>
-<text x="30" y="296" font-size="11" fill="#8b949e">13 repos · excluding forks · updated 2026-11-30</text>
+<text x="30" y="296" font-size="11" fill="#8b949e">13 repos · excluding forks · updated 2026-12-01</text>
 </g></svg>
