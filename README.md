@@ -38,6 +38,8 @@
 内容都在 content/ingredients.json，改完跑一行：
   python scripts/build_ingredients.py
 SVG 自动重新生成，README 不用动。
+如果是在 GitHub 网页上直接改的 json，改完去 Actions → "Rebuild ingredient cards" → Run workflow
+（或者 gh workflow run build-ingredients.yml），它会重建卡片并自己提交。
 
 banner 是 SVG 内联动画：三颗果冻在八套配色之间循环漂移（18 秒一轮），
 同时各自挤压回弹，相位错开。深色模式自动换成 -dark 版本。

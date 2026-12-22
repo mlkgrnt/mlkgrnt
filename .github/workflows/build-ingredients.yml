@@ -1,0 +1,50 @@
+name: Rebuild ingredient cards
+
+# 改完 content/ingredients.json 之后手动跑这个：
+#   GitHub 网页 → Actions → Rebuild ingredient cards → Run workflow
+# 或者命令行：gh workflow run build-ingredients.yml
+# 只重建 assets/ingredients-*.svg 这两个文件，提交信息也单独是"文案卡片"，
+# 不会顺带把语言统计 / 贪吃蛇一起改了（那两个归 lang-stats.yml 管）。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-ingredients
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate cards
+        run: |
+          python scripts/build_ingredients.py
+          # 文案里万一手滑打进了裸 & 之类会让 SVG 不再是合法 XML，
+          # 先验一遍再提交，免得线上卡片变成一张裂图
+          python - <<'EOF'
+          import glob, xml.dom.minidom
+          for f in sorted(glob.glob("assets/ingredients-*.svg")):
+              xml.dom.minidom.parse(f)
+              print("xml ok:", f)
+          EOF
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ingredients-light.svg assets/ingredients-dark.svg
+          if git diff --staged --quiet; then
+            echo "卡片内容没有变化，跳过提交"
+          else
+            git commit -m "chore: 按 ingredients.json 重建文案卡片"
+            git push
+          fi
